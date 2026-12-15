@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I love you flower</title>
+<meta name="claude:search" content="An animated 3D flower made entirely of the sentence I love you, written 22,186 times in 117 languages. Words fly in to form a bud, it blooms, and the camera dives close enough to read them. Each language and its phrase scrolls past in the corner. Drag to orbit, scroll to zoom, scrub the timeline. Pink and green lettering on black. Word art, typographic rose, WebGL text sculpture.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=JetBrains+Mono&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600&family=Noto+Serif+Bengali:wght@600&family=Noto+Serif+Tamil:wght@600&family=Noto+Serif+Telugu:wght@600&family=Noto+Serif+Gujarati:wght@600&family=Noto+Serif+Kannada:wght@600&family=Noto+Serif+Malayalam:wght@600&family=Noto+Serif+Gurmukhi:wght@600&family=Noto+Sans+Oriya:wght@600&family=Noto+Serif+Sinhala:wght@600&family=Noto+Serif+Khmer:wght@600&family=Noto+Serif+Armenian:wght@600&family=Noto+Serif+Georgian:wght@600&family=Noto+Serif+Ethiopic:wght@600&family=Noto+Serif+Thai:wght@600&family=Noto+Serif+Lao:wght@600&family=Noto+Serif+Myanmar:wght@600&family=Noto+Naskh+Arabic:wght@600&family=Noto+Serif+Hebrew:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07040a;--panel:#0f0a12;--ink:#fbeef2;--soft:#b79aa6;--line:#2b1d27;--rose:#ff8fab;--leaf:#6fdcae}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Space Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 10px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:-2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+#stage{position:relative;flex:1;min-height:0}
+#flower{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#flower:active{cursor:grabbing}
+#said{position:absolute;left:0;bottom:0;width:min(560px,100%);padding:0;background:linear-gradient(90deg,#07040ae6 45%,transparent);height:clamp(132px,24vh,230px);overflow:hidden;pointer-events:none;transition:opacity 1s;-webkit-mask:linear-gradient(transparent,#000 45%,#000 84%,transparent);mask:linear-gradient(transparent,#000 45%,#000 84%,transparent)}
+#said.off{opacity:0}
+#list{position:absolute;inset:0 0 auto max(18px,2vw);margin:0;padding:0;list-style:none;will-change:transform}
+#list li{display:flex;align-items:center;gap:12px;height:34px;white-space:nowrap;text-shadow:0 0 8px #000,0 0 3px #000}
+#list span{flex:0 0 6.6em;white-space:normal;font-size:14px;line-height:1.1;color:var(--soft)}
+#list bdi{font:600 22px/34px "Cormorant Garamond",Georgia,serif;color:#e9b9c6}
+#list .now span{color:var(--ink)}#list .now bdi{color:var(--ink)}
+#wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--soft)}
+#quote{position:absolute;inset:auto 20px 5%;margin:0;text-align:center;font:italic 500 clamp(21px,3.2vmin,32px)/1.3 "Cormorant Garamond",Georgia,serif;opacity:0;transition:opacity 1.6s;pointer-events:none;text-shadow:0 0 14px #000,0 0 4px #000}
+#quote.on{opacity:1}
+</style>
+<main>
+<section id="stage">
+  <canvas id="flower" role="img" aria-label="A pink flower made of the words I love you in 117 languages. Drag to turn it, scroll or pinch to zoom."></canvas>
+  <div id="said"><ol id="list"></ol></div>
+  <p id="quote">However you say it,<br>it blooms the same.</p>
+  <p id="wait">Writing 22,186 sentences…</p>
+</section>
+<style>
+#bar{background:var(--panel);border-block:1px solid var(--line);font-size:14px}
+#seek{display:block;width:100%;height:20px;margin:-10px 0;position:relative;appearance:none;background:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--rose) var(--p,0%),var(--line) 0)}
+#seek::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--rose) var(--p,0%),var(--line) 0)}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);margin-top:-6px}
+#seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
+#row{display:flex;flex-wrap:wrap;align-items:center;padding:0 8px}
+#row [data-mark]{color:var(--soft);padding:0 8px}
+#row [data-mark]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45;margin-right:6px;vertical-align:1px}
+#row .on{color:var(--ink)}#row .on::before{background:var(--rose);opacity:1}#row .on[data-mark=stem]::before{background:var(--leaf)}
+#clock{margin-left:auto;padding:0 6px;color:var(--soft);font-variant-numeric:tabular-nums}
+#play{width:68px;font-weight:600}
+@media(max-width:460px){#clock{display:none}}
+</style>
+<nav id="bar" aria-label="Playback">
+  <input id="seek" type="range" min="0" max="25" step="0.01" value="0" aria-label="Timeline">
+  <div id="row"><button id="play">Pause</button><button data-mark="bud">bud</button><button data-mark="stem">stem</button><button data-mark="bloom">bloom</button><button data-mark="quote">quote</button><span id="clock">00:00</span></div>
+</nav>
+</main>
+<script src="languageData.js"></script>
+<script src="petalCoordinates.js"></script>
+<script src="wordShaders.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
